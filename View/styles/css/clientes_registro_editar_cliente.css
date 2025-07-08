@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 50%;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #000000;
+            font-family: 'Calibri Bold', sans-serif;
+            font-size: 30px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin:-17px 0 5px;
+            color: #000000;
+            font-family: 'Calibri regular', sans-serif;
+            font-size: 18px;
+        }
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: calc(100% - 22px);
+            font-family: 'Calibri regular', sans-serif;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        .btn-primary {
+            width: 40%;
+            display: block;
+            margin : 10px auto;
+            padding: 10px 20px;
+            border: none;
+            background: #39A900;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 50px;
+            font-family: 'Calibri regular', sans-serif;
+            font-size: 18px;
+        }
+
+        .btn-primary:hover {
+            background-color: #007832;
+        }
+        
+        .btn-secondary {
+            width: 40%;
+            display: block;
+            margin : 10px auto;
+            padding: 10px 0px;
+            background-color: #00304D;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            border-radius: 50px;
+            font-family: 'Calibri regular', sans-serif;
+            font-size: 18px;
+        }
+
+        .btn-secondary:hover {
+            background-color: #001B36;
+        }
+
+        .form-group {
+            display: flex;            
+            justify-content: flex-start; 
+            align-items: center;              
+            width: 100%;               
+            box-sizing: border-box;
+            margin-bottom: 15px;  
+            flex-direction: row;                    
+        }
+
+        .form-group label {                  
+
+           min-width: 150px;         
+           flex-shrink: 5;           
+           text-align: left;         
+
+           margin-right: 70px;        
+
+           padding: 5px 10px;        
+           border-radius: 5px;      
+           white-space: nowrap;      
+        }
+
+        .toast {
+    position: fixed;
+    top: 20px;                 /* Ubicado en la parte superior */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #00304D;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px;
+    padding: 16px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.5s, top 0.5s;
+    visibility: hidden;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+    top: 40px; /* aparece desde más abajo */
+}

@@ -1,0 +1,178 @@
+    @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+        
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: #000000;
+            font-family: 'Work Sans Black', sans-serif;
+            font-size: 24px;
+        }
+        .right {
+            display: flex;
+            gap: 10px;        
+            align-items: center;
+            justify-content: flex-end;
+            font-family: 'Calibri Regular', sans-serif;
+            font-size: 16px;
+            line-height: 0;
+        }
+        a.button {
+            display: inline-block;
+            padding: 20px 20px;
+            margin: 20px 0;
+            background-color: #39A900;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        a.button:hover {
+            background-color: #007832;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 20px 30px;
+            margin: 20px 0;
+            background-color: #00304D;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .back-btn:hover {
+            background-color: #001B36;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;  /* importante: permite separación */
+            border-spacing: 0 8px;      /* margen vertical entre thead y tbody */
+        }
+        thead th {
+            background-color: #007832;
+            color: white;
+            font-size: 16px;
+            font-family: 'Calibri Regular', sans-serif;
+            padding: 12px;
+            border-radius: 8px 8px 0 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+        /* Contenedor de la tabla como bloque */
+.table-wrapper {
+    background-color: #f2f2f2;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: 0px auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeceras similares a los títulos de ítems */
+table thead th {
+    background-color: #007832;
+    color: white;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 12px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+}
+
+/* Celdas del cuerpo */
+table td {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Alternancia de filas */
+table tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+.botones-acciones {
+    display: flex;
+    flex-direction: column; /* 👈 Apila verticalmente */
+    gap: 4px;                /* Espacio entre botones */
+    align-items: center;     /* Centra horizontalmente dentro del <td> */
+}
+/* Botón editar */
+.edit-button {
+    padding: 6px 21px;
+    background-color: #39A900;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.edit-button:hover {
+    background-color: #007832;
+}
+
+/* Botón eliminar */
+.delete-button {
+    padding: 6px 14px;
+    background-color: #FF0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.delete-button:hover {
+    background-color: #DA1414;
+}
+.toast {
+    position: fixed;
+    top: 20px;                 /* Ubicado en la parte superior */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #00304D;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px;
+    padding: 16px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.5s, top 0.5s;
+    visibility: hidden;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+    top: 40px; /* aparece desde más abajo */
+}
+
+
+        
+        
+
+ 

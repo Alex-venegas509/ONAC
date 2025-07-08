@@ -1,0 +1,37 @@
+<?php
+// Conexión a la base de datos
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "sena";
+
+// Crear la conexión
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Verificar la conexión
+if ($conn->connect_error) {
+    die("La conexión ha fallado: " . $conn->connect_error);
+}
+
+if (isset($_POST['id_lab'])) {
+    $id_lab = $_POST['id_lab'];
+
+    // Consulta SQL para obtener los datos
+    $sql = "SELECT id_cliente, descripcion_item_ensayo, metodo_de_ensayo, acreditado FROM ensayo_cotizacion WHERE id_lab = ?";
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("s", $id_lab);
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        echo json_encode($row);
+    } else {
+        echo json_encode(['error' => 'No se encontraron datos para este ID Lab.']);
+    }
+
+    $stmt->close();
+}
+
+$conn->close();
+?>

@@ -1,0 +1,101 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Estilos específicos para la tabla de densidad */
+.densidad-table-container {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.densidad-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid black;
+}
+
+.densidad-table th, .densidad-table td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.densidad-table th {
+    background-color: #d3d3d3;
+    font-weight: bold;
+}
+
+.densidad-table th[colspan="10"] {
+    text-align: center;
+    font-size: 1em;
+    background-color: #e2e2e2;
+    padding: 10px;
+}
+
+/* Estilos para los controles de la tabla de densidad */
+.densidad-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 5px;
+}
+
+.densidad-controls button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1em;
+    min-width: 150px;
+}
+
+.densidad-controls button:hover {
+    background-color: #0069d9;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f0f0f0;
+    padding: 10px 20px;
+}
+
+.left, .center, .right {
+    flex: 1;
+}
+
+.left {
+    text-align: left;
+}
+
+.center {
+    text-align: center;
+}
+
+.right {
+    text-align: right;
+}
+
+img:first-child {
+    width: 180px;
+    height: auto;
+    margin-left: 5px;
+}
+
+img:last-child {
+    width: 110px;
+    height: auto;
+    margin-left: 7px;
+}
+
+

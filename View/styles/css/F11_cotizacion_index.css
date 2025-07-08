@@ -1,0 +1,497 @@
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f0f0f0;
+  padding: 10px 20px;
+  font-family: system-ui;
+}
+
+.left, .center, .right {
+  flex: 1;
+}
+
+.left {
+  text-align: left;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+img:first-child {
+  width: 250px;
+  height: auto;
+  margin-left: 5px;
+}
+
+img:last-child {
+  width: 90px;
+  height: auto;
+  margin-left: 5px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  font-family: system-ui;
+}
+
+.info-left, .info-right {
+  flex: 1;
+}
+
+.info-left {
+  text-align: left;
+  display: flex;
+  align-items: center;
+}
+
+.info-right {
+  text-align: right;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.info label {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.info input {
+  font-size: 18px;
+  padding: 5px;
+  font-family: system-ui;
+}
+
+.info input[type="text"] {
+  width: 150px;
+  font-family: system-ui;
+}
+
+.info input[type="date"] {
+  width: auto;
+  font-family: system-ui;
+}
+
+.customer-data {
+  text-align: center;
+  margin: 20px 0;
+  font-family: system-ui;
+}
+
+.customer-info {
+  display: flex;
+  justify-content: space-between;
+  font-family: system-ui;
+}
+
+.customer-left, .customer-right {
+  flex: 1;
+  margin: 0 20px;
+}
+
+.customer-left {
+  text-align: left;
+}
+
+.customer-right {
+  text-align: right;
+}
+
+.customer-left label, .customer-right label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 18px;
+  font-family: system-ui;
+}
+
+.customer-left input, .customer-right input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.test-description {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  font-family: system-ui;
+}
+
+.test-field {
+  flex: 1;
+  text-align: center;
+  padding: 5px;
+  font-family: system-ui;
+}
+
+.test-field strong {
+  font-size: 16px;
+}
+
+.test-field input {
+  display: block;
+  margin: 10px auto;
+  width: 90%;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: system-ui;
+}
+
+.test-field-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button-container {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  font-family: system-ui;
+}
+
+.button-container button {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.btn {
+  width: 100%;
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-family: system-ui;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  transform: scale(1.05); 
+}
+
+.back-btn {
+  width: 100%;
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 9px 0px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;  
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-family: system-ui;
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+  transform: scale(1.05); 
+}
+
+.btn-search {
+margin: 10px 5px;
+padding: 8px 10px; 
+border: none;
+border-radius: 5px;
+font-size: 16px;
+cursor: pointer;
+transition: background-color 0.3s;
+background-color: #28a745;
+color: #fff;
+font-family: system-ui;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-search:hover {
+  background-color: #218838;
+  transform: scale(1.05);          
+}
+
+.btn-buttonAg{
+width: 150%;
+padding: 8px 10px;
+border: none;
+border-radius: 5px;
+font-size: 16px;
+cursor: pointer;
+transition: background-color 0.3s;
+background-color: #28a745;
+color: #fff;
+font-family: system-ui;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-buttonAg:hover {
+background-color: #218838;
+transform: scale(1.05)
+}
+
+.btn-buttonDelete{
+width: 150%;
+padding: 8px 40px;
+border: none;
+border-radius: 5px;
+font-size: 16px;
+cursor: pointer;
+transition: background-color 0.3s;
+background-color: #f44336;
+color: #fff;
+font-family: system-ui;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-buttonDelete:hover {
+background-color: #DA1414;
+transform: scale(1.05)
+}
+
+.condiciones-comerciales h2 {
+  text-align: center;
+  font-family: system-ui;
+}
+
+.condiciones-comerciales p {
+  text-align: left;
+  margin-left: 20px;
+  margin-right: 20px;
+  font-family: system-ui;
+}
+
+.observaciones {
+  text-align: left;
+  margin-top: 20px;
+  margin-left: 20px;
+  font-family: system-ui;
+}
+
+.observaciones h2 {
+  text-align: center;
+  font-family: system-ui;
+}
+
+.observaciones div {
+  display: flex;
+  align-items: center;
+  font-family: system-ui;
+}
+
+.observaciones label {
+  margin-right: 10px;
+  font-family: system-ui;
+}
+
+.observaciones input {
+  flex: 1;
+  padding: 5px;
+  font-size: 16px;
+  font-family: system-ui;
+}
+
+.autorizacion-disposicion, .aprobacion-cotizacion {
+  text-align: left;
+  margin-top: 20px;
+  margin-left: 20px;
+  font-family: system-ui;
+}
+
+.autorizacion-disposicion h2, .aprobacion-cotizacion h2 {
+  text-align: center;
+  font-family: system-ui;
+}
+
+.autorizacion-disposicion p, .aprobacion-cotizacion p {
+  text-align: left;
+  font-family: system-ui;
+}
+
+.aprobacion-cotizacion .formulario-cotizacion {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  align-items: left; /* Centra los elementos hijos */
+  font-family: system-ui;
+}
+
+.aprobacion-cotizacion .formulario-cotizacion div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  width: 50%; /* Ajusta este valor según sea necesario */
+}
+
+.aprobacion-cotizacion .formulario-cotizacion label {
+  width: 100px; /* Ajusta este valor según sea necesario */
+  margin-right: 10px;
+  text-align: right;
+  font-family: system-ui;
+}
+
+.aprobacion-cotizacion .formulario-cotizacion input {
+  flex: 1;
+  max-width: 300px; /* Ajusta el ancho máximo según sea necesario */
+  padding: 5px;
+  font-size: 16px;
+  font-family: system-ui;
+}
+
+#final-heading {
+  text-align: center;
+  width: 100%;
+  font-family: system-ui;
+}
+
+.autorizacion-disposicion p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-family: system-ui;
+}
+
+.autorizacion-disposicion .radio-options {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+}
+
+.autorizacion-disposicion .radio-options label {
+  margin-right: 5px;
+}
+
+.autorizacion-disposicion .radio-options input {
+  margin-right: 15px;
+}
+
+.btn-finish {
+  width: 100%;
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 10px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007BFF;
+  text-align: center;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-finish:hover {
+  background-color: #0056b3;
+  transform: scale(1.05)
+}
+
+.finish-btn {
+  width: 100%;
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 10px 0px; 
+  font-size: 16px;
+  color: #fff;
+  background-color: #6c757d;
+  text-align: center;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.finish-btn:hover {
+  background-color: #5a6268;
+  transform: scale(1.05)
+}
+
+#modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#modal-content {
+  background-color: white;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+}
+
+#onac {
+  display: none; /* Imagen oculta inicialmente */
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.btn-editar {
+  background-color: #85a728;
+  width: 100%;
+  display: inline-block;
+  margin: 10px 5px;
+  padding: 10px 0px;
+  color: white; 
+  font-size: 16px;
+  text-align: center;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+  .btn-editar:hover {
+  background-color: #7e8821;
+  transform: scale(1.05); 
+}
+
+.total-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 10px 0;
+  padding-right: 10px;
+}
+
+.total-container label {
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+#suma_total {
+  width: 130px;
+  padding: 4px 0px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: left;
+  background-color: #f9f9f9;
+}

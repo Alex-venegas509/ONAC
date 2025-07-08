@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+            body {
+                font-family: system-ui;
+                background-color: #f8f9fa;
+                padding: 20px;
+                margin: 0;
+            }
+            tr{
+                max-height: 10px;
+            }
+
+            h1 {
+                text-align: center;
+                font-weight: 700;
+                color: #333;
+                margin-bottom: 20px;
+                font-family: 'Work Sans Black', sans-serif;
+                font-size: 28px;
+            }
+
+            table {
+    border-collapse: separate;
+    border-spacing: 2px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 15px;
+    margin: 0px auto;
+}
+
+            th, td {
+                padding: 12px 15px;
+                text-align: left;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            th {
+                background-color: #ddd;
+                color: black;
+                position: sticky;
+                top: 0;
+                z-index: 1;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+
+            tr:hover {
+                background-color: #e9ecef;
+            }
+            .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px auto;
+    padding: 10px 20px;
+    max-width: 100%;
+}
+
+/* Botón Nuevo Cliente */
+.btn-Ag {
+    padding: 8px 15px;
+    width: 150px;
+    background-color: #39A900;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 16px;
+    font-family: 'Calibri Regular', sans-serif;
+}
+
+.btn-Ag:hover {
+    background-color: #007832;
+}
+
+/* Botón Volver */
+.btn-Back {
+    padding: 8px 20px;
+    width: 150px;
+    background-color: #00304D;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 16px;
+    font-family: 'Calibri Regular', sans-serif;
+}
+
+.btn-Back:hover {
+    background-color: #001B36;
+}
+
+            .buttons_container {
+    display: flex;
+    flex-direction: column; /* 👈 Apila verticalmente */
+    gap: 4px;                /* Espacio entre botones */
+    align-items: center;
+}
+
+/* Botón Editar */
+.btn-edit {
+    background-color: #39A900;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 16px;
+    font-family: 'Calibri Regular', sans-serif;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-edit:hover {
+    background-color: #007832;
+}
+
+/* Botón Eliminar */
+.btn-delete {
+    background-color: #FF0000;
+    color: #fff;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: 'Calibri Regular', sans-serif;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-delete:hover {
+    background-color: #DA1414;
+}
+
+            .buttons {
+                text-align: right;
+                margin-top: 20px;
+            }
+
+            label {
+                font-weight: bold;
+                color: #39A900;
+                font-family: 'Work Sans Regular', sans-serif;
+                font-size: 17px;
+            }
+
+            /* Input búsqueda */
+input[type="text"] {
+    padding: 5px;
+    width: 150px;
+    border-radius: 5px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+/* Botón Buscar */
+button[type="submit"] {
+    padding: 7px 10px;
+    background-color: #007832;
+    color: #fff;
+    border-radius: 4px;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+button[type="submit"]:hover {
+    background-color: #39A900;
+}
+
+.download-button {
+   padding: 8px 10px;
+    background-color: #007832;
+    color: #fff;
+    border-radius: 4px;
+    margin-top: 15px;
+    margin-right: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+.download-button:hover {
+  background-color: #007832;
+}
+
+.btn {
+  line-height: 1;            /* evita problemas de altura */
+}
+
+.btn-icon {
+  vertical-align: middle;    /* alinea inline-block con el texto */
+  display: inline-block;
+  height: 20px;
+  margin-right: 8px;
+}
+
+/* Contenedor de la tabla como bloque */
+.table-wrapper {
+    background-color: #f2f2f2;
+    padding: 10px 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+    margin: 5px auto;
+    overflow: hidden;
+}
+
+/* Cabeceras similares a los títulos de ítems */
+table thead th {
+    background-color: #007832;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+/* Celdas del cuerpo */
+table td {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 5px 15px;
+    border-radius: 10px;
+    text-align: center;
+    vertical-align: middle;
+    max-width: 180px;
+    word-wrap: break-word;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+/* Alternancia de filas */
+table tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+.toast {
+    position: fixed;
+    top: 20px;                 /* Ubicado en la parte superior */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #00304D;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px;
+    padding: 16px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.5s, top 0.5s;
+    visibility: hidden;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+    top: 40px; /* aparece desde más abajo */
+}
+            
+            
+        

@@ -1,0 +1,99 @@
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.form-group p {
+    margin: 0;
+    margin-right: 10px;
+    width: 150px; 
+}
+.form-group input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #dddddd;
+}
+
+.if-parrafo  h3 {
+    display: flex;
+    width: 100%;
+    background-color: rgb(4, 216, 4);
+    color: rgb(15, 2, 2); 
+    padding: 10px; 
+    
+}
+
+
+.if-parrafosix  h3 {
+    display: flex;
+    width: 100%;
+    background-color: rgba(108, 255, 108, 0.61);
+    color: rgb(15, 2, 2); 
+    padding: 10px; 
+    
+}
+   
+   
+
+.mi-boton {
+    background-color: rgb(4, 216, 4); 
+    border: none; 
+    color: white; 
+    padding: 15px 32px; 
+    text-align: center; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-size: 16px; 
+    margin: 4px 2px; 
+    cursor: pointer; 
+    border-radius: 4px; 
+    transition: background-color 0.3s; 
+}
+
+.mi-boton:hover {
+    background-color: #45a049; 
+}
+
+.mi-boton:active {
+    background-color: #3e8e41; 
+}
+
+.mi-six {
+    background-color: rgba(108, 255, 108, 0.61); 
+    border: none; 
+    color: black; 
+    padding: 15px 32px; 
+    text-align: center; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-size: 16px; 
+    margin: 4px 2px; 
+    cursor: pointer; 
+    border-radius: 4px; 
+    transition: background-color 0.3s; 
+}
+
+.mi-six:hover {
+    background-color: #31ee3b; 
+}
+
+.mi-six:active {
+    background-color: rgba(108, 255, 108, 0.61); 
+}
+
+a.regresar-boton2 {
+    display: inline-block;
+    padding: 9px 30px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none; /* Elimina el subrayado del enlace */
+    color: black;
+    background-color: rgb(4, 216, 4);
+    border-radius: 5px;
+    border: 0px solid #007bff;
+    transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+    cursor: pointer;
+    margin-top: 0px;
+}

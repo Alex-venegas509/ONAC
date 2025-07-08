@@ -1,0 +1,1702 @@
+// Muestra el inicio de si es acreditado o no acreditado 
+$(document).ready(function() {
+    // Mostrar el modal al cargar la página
+    $("#modal").show();
+  
+    // Lógica para las opciones
+    $("#btn-acreditado").click(function() {
+      $("#onac").show();  // Mostrar imagen ONAC
+      $("img[src='../img/sena.png']").hide(); // Ocultar imagen SENA
+      $("#modal").hide(); // Ocultar ventana emergente
+    });
+  
+    $("#btn-no-acreditado").click(function() {
+      $("#onac").hide();  // Ocultar imagen ONAC
+      $("img[src='../img/sena.png']").show(); // Mostrar imagen SENA
+      $("#modal").hide(); // Ocultar ventana emergente
+    });
+  
+    $("#btn-volver").click(function() {
+      window.location.href = "../admin/index.php";  // Redirigir al inicio
+    });
+});
+
+// Rellena los campos de DATOS DEL CLIENTE cuando se coloca el id de cotizacion
+$(document).ready(function() {
+    $('#cotizacion').on('input', function() {
+        var noCotizacion = $(this).val();
+        
+        if (noCotizacion !== "") {
+            console.log("Buscando datos para No. Cotización: " + noCotizacion);
+            $.ajax({
+                url: 'buscar_informe.php',
+                type: 'POST',
+                data: { cotizacion: noCotizacion },
+                success: function(data) {
+                    try {
+                        console.log("Datos antes de parsear:", data); // Muestra los datos exactos
+                        var datos = JSON.parse(data);
+                    if (datos && Object.keys(datos).length > 0) {
+                        $('#id_lab').val(datos['id_lab']);
+                        $('#nombre_empresa').val(datos['nombre_empresa']);
+                        $('#nit').val(datos['nit']);
+                        $('#nombre_cliente').val(datos['nombre_cliente']);
+                        $('#direccion').val(datos['direccion']);
+                        $('#ciudad').val(datos['ciudad']);
+                        $('#telefono').val(datos['telefono']);
+                        $('#email').val(datos['email']);
+                        $('#observaciones_cliente').val(datos['observaciones_cliente']);
+                        $('#fecha_ejecucion_ensayo').val(datos['fecha_ejecucion_ensayo']);  // Esta línea llena el campo de la fecha de ejecución del ensayo
+                        $('.fecha_recepcion_item').val(datos['fecha_recepcion_item']);
+
+                        $('.fecha_recepcion_item').val(datos['fecha_recepcion_item']);
+
+                    } else {
+                        console.log("No se encontraron datos para el No. de Cotización proporcionado.");
+                        // Limpiar los campos si no se encontraron datos
+                        $('#id_lab').val('');
+                        $('#nombre_empresa').val('');
+                        $('#nit').val('');
+                        $('#nombre_cliente').val('');
+                        $('#direccion').val('');
+                        $('#ciudad').val('');
+                        $('#telefono').val('');
+                        $('#email').val('');
+                        $('#observaciones_cliente').val('');
+                        $('#fecha_ejecucion_ensayo').val('');  // Limpiar el campo de la fecha de ejecución
+                    }} catch (e) {
+                        console.error("Error al parsear JSON:", e);
+                        console.log("Datos problemáticos:", data); // Ver los datos que causaron el error
+                    }
+                },
+                
+                error: function() {
+                    console.log("Error en la búsqueda de datos.");
+                    alert("Error en la búsqueda de datos.");
+                }
+            });
+        } else {
+            console.log("Campo No. Cotización está vacío.");
+            // Limpiar los campos si no se ingresa nada en No. Cotización
+            $('#id_lab').val('');
+            $('#nombre_empresa').val('');
+            $('#nit').val('');
+            $('#nombre_cliente').val('');
+            $('#direccion').val('');
+            $('#ciudad').val('');
+            $('#telefono').val('');
+            $('#email').val('');
+            $('#observaciones_cliente').val('');
+            $('#fecha_ejecucion_ensayo').val('');  // Limpiar el campo de la fecha de ejecución
+        }
+    });
+});
+
+
+// Esta es la parte de ENSAYO : TRACCIÓN / TENSIÓN
+function actualizarCampos() {
+    // Utilizamos getElementById para capturar los elementos por id
+    var select = document.getElementById("ensayo_titulo");
+    var equipoUtilizado = document.getElementById("equipo_utilizado");
+    var metodoPreparacion = document.getElementById("metodo_preparacion");
+    var lugarEjecucion = document.getElementById("lugar_ejecucion");
+
+    if (select.value === "TRACCION" || select.value === "ENSAYO DE COMPRESIÓN" ||
+        select.value === "ENSAYO DE DOBLEZ" || select.value === "ENSAYO DE SANIDAD" ||
+        select.value === "ENSAYO DE FLEXIÓN" || select.value === "ENSAYO : TRACCIÓN / TENSIÓN") {
+        equipoUtilizado.value = "Máquina Universal SHIMADZU UH-50A - Certificado de Calibración No.:CFA-23-21641-S";
+        metodoPreparacion.value = "Ítem suministrado y preparado por el cliente";
+        lugarEjecucion.value = "Centro de Materiales y Ensayos - Laboratorio de Ensayos Mecánicos";
+    } else if (select.value === "TRACCIÓN / TENSIÓN EN POLÍMEROS" || select.value === "FLEXIÓN EN POLÍMEROS") {
+        equipoUtilizado.value = "Máquina Universal Besmak BMT-E Series";
+        metodoPreparacion.value = "Ítem suministrado y preparado por el cliente";
+        lugarEjecucion.value = "Centro de Materiales y Ensayos - Laboratorio de polímeros";
+    } else {
+        equipoUtilizado.value = "";
+        metodoPreparacion.value = "";
+        lugarEjecucion.value = "";
+    }
+}
+
+
+//Busca los datos en numero de cotizacion es como igual al que esta en la parte de arriba
+$(document).ready(function() {
+    $('#cotizacion').on('input', function() {
+        var noCotizacion = $(this).val();
+        
+        if (noCotizacion !== "") {
+            console.log("Buscando datos para No. Cotización: " + noCotizacion);
+            $.ajax({
+                url: 'buscar_informe.php',
+                type: 'POST',
+                data: { cotizacion: noCotizacion },
+                success: function(data) {
+                    console.log("Datos recibidos: " + data);
+                    var datos = JSON.parse(data);
+                    if (datos && Object.keys(datos).length > 0) {
+                        $('#fecha_ejecucion_ensayo').val(datos['fecha_cotizacion']);  // Esta línea llena el campo de la fecha de ejecución del ensayo
+                    } else {
+                        console.log("No se encontraron datos para el No. de Cotización proporcionado.");
+                        $('#fecha_cotizacion').val('');  // Limpiar el campo de la fecha de ejecución
+                    }
+                },
+                error: function() {
+                    console.log("Error en la búsqueda de datos.");
+                    alert("Error en la búsqueda de datos.");
+                }
+            });
+        } else {
+            console.log("Campo No. Cotización está vacío.");
+
+            $('#fecha_ejecucion_ensayo').val('');  // Limpiar el campo de la fecha de ejecución
+        }
+    });
+});
+
+// Definir los ensayos y sus parámetros
+const ensayos = {
+    "Determinación de Tracción / Tensión": {
+        "Esfuerzo de fluencia": {min: 300, max: 1000, unidad: "MPa"},
+        "Esfuerzo máximo": {min: 300, max: 1250, unidad: "MPa"},
+        "Elongación": {min: 8, max: 45, unidad: "%"},
+        "Reducción de área": {min: 10, max: 70, unidad: "%"},
+        "Carga de Fluencia": {min: 36816, max: 122719, unidad: "N"},
+        "Carga Máxima": {min: 36816, max: 153398, unidad: "N"},
+        "acreditacion": "Acreditado"
+    },
+    "Determinación de dureza Rockwell": {
+        "Escalas B": {min: 25, max: 97, unidad: "HRB"},
+        "Escalas C": {min: 15, max: 70, unidad: "HRC"},
+        "acreditacion": "Acreditado"
+    },
+    "Evaluación de microestructura": {
+        "Tipo de grafito": {min: 1, max: 7, unidad: ""},
+        "Distribución de grafito": {min: 1, max: 8, unidad: ""},
+        "Nodularidad": {min: 0, max: 100, unidad: "%"},
+        "Conteo de nódulos de grafito": {min: 25, max: 600, unidad: "nódulos/mm2"},
+        "acreditacion": "Acreditado"
+    }
+};
+
+
+
+// Ejecutar código cuando el DOM esté cargado
+document.addEventListener('DOMContentLoaded', function() {
+    const selectEnsayo = document.getElementById('ensayo-a-realizar');
+
+    // Añadir ensayos y parámetros al menú desplegable
+    Object.keys(ensayos).forEach(ensayo => {
+        const optionGroup = document.createElement('option');
+        optionGroup.textContent = `-- ${ensayo} --`;
+        optionGroup.disabled = true;
+        selectEnsayo.appendChild(optionGroup);
+
+        Object.keys(ensayos[ensayo]).forEach(parametro => {
+            if (parametro !== "acreditacion") {
+                const option = document.createElement('option');
+                option.value = `${ensayo}-${parametro}`;
+                option.textContent = `   ${parametro}`;
+                selectEnsayo.appendChild(option);
+            }
+        });
+    });
+});
+
+
+
+// Función que actualiza los parámetros al seleccionar un ensayo o parámetro de medida
+function actualizarParametros(selectElement) {
+    const selectedValue = selectElement.value;
+    const row = selectElement.closest('tr');
+    const unidadField = row.querySelector('input[name="DIEunidades[]"]');
+
+    const [ensayoSeleccionado, parametroMedida] = selectedValue.split('-');
+    
+    if (ensayoSeleccionado && parametroMedida) {
+        const datosParametro = ensayos[ensayoSeleccionado][parametroMedida];
+
+        if (datosParametro) {
+            unidadField.value = datosParametro.unidad;
+        }
+    } else {
+        unidadField.value = '';
+    }
+}
+
+
+function validarAcreditacion(inputElement) {
+    const row = inputElement.closest('tr');
+    const resultadoObtenido = parseFloat(row.querySelector('.resultados-obtenidos').value);
+    const incertidumbre = parseFloat(inputElement.value);
+    const acreditadoField = row.querySelector('.acreditado');
+    const ensayo = row.querySelector('#ensayo-a-realizar').value.split('-');
+
+    // Verifica si el ensayo y el parámetro están seleccionados y los valores son válidos
+    if (ensayo.length === 2 && !isNaN(resultadoObtenido) && !isNaN(incertidumbre)) {
+        const [ensayoSeleccionado, parametroMedida] = ensayo;
+        const datosParametro = ensayos[ensayoSeleccionado][parametroMedida];
+
+        if (datosParametro) {
+            const min = datosParametro.min;
+            const max = datosParametro.max;
+
+            // Calcular los límites con la incertidumbre (considerando positiva o negativa)
+            const limiteInferior = resultadoObtenido - Math.abs(incertidumbre);
+            const limiteSuperior = resultadoObtenido + Math.abs(incertidumbre);
+
+            // Mostrar los datos en la consola para depurar
+            console.log(`Validando: ${parametroMedida}`);
+            console.log(`Resultado Obtenido: ${resultadoObtenido}`);
+            console.log(`Incertidumbre: ${incertidumbre}`);
+            console.log(`Límite Inferior: ${limiteInferior}`);
+            console.log(`Límite Superior: ${limiteSuperior}`);
+            console.log(`Rango permitido: ${min} - ${max}`);
+
+            // Validar si ambos límites están dentro del rango definido
+            if (limiteInferior >= min && limiteSuperior <= max) {
+                acreditadoField.value = ensayos[ensayoSeleccionado].acreditacion;
+                acreditadoField.style.backgroundColor = "lightgreen";
+            } else {
+                acreditadoField.value = "No Acreditado";
+                acreditadoField.style.backgroundColor = "lightcoral";
+            }
+        } else {
+            console.error(`No se encontraron datos para el parámetro: ${parametroMedida}`);
+            acreditadoField.value = "No Acreditado";
+            acreditadoField.style.backgroundColor = "lightcoral";
+        }
+    } else {
+        console.error('Datos de entrada no válidos o ensayo no seleccionado correctamente.');
+        acreditadoField.value = "No Acreditado";
+        acreditadoField.style.backgroundColor = "lightcoral";
+    }
+}
+
+
+function buscarResultados(input) {
+    console.log(input.value);
+    console.log(input.value);
+    const idLab = input.value;
+
+    if (idLab === '') {
+        return;
+    }
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', 'buscar_resultados_item(s).php', true);
+    xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+    xhr.onload = function() {
+        if (this.status === 200) {
+            const data = JSON.parse(this.responseText);
+            llenarDatosTabla(data, input);
+        }
+    };
+    xhr.send('id_lab=' + idLab);
+}
+
+
+
+function llenarDatosTabla(data, input) {
+    if (!input) {
+        console.error("Error: El campo de entrada es indefinido o no válido.");
+        return;
+    }
+
+    const row = input.closest('tr');
+    if (!row) {
+        console.error("Error: No se pudo encontrar la fila correspondiente al input.");
+        return;
+    }
+
+    const cells = row.querySelectorAll('input');
+    if (cells.length < 6 ) {
+        console.error("Error: No se encontraron suficientes celdas de entrada en la fila.");
+        return;
+    }
+
+
+    if (data.length >= 0) {
+        cells[0].value = data[0].id_lab || cells[0].value;  // Mantiene el valor manual si data[0].id_lab es undefined
+        cells[1].value = data[0].id_cliente || '';
+        cells[2].value = data[0].descripcion_item_ensayo || '';
+        cells[3].value = data[0].parametro_medido || '';
+        cells[4].value = data[0].unidades || '';
+        cells[5].value = data[0].resultados_obtenidos || '';
+    } else {
+        cells.forEach((cell, index) => {
+            if (index > 0) cell.value = '';
+        });
+    }
+}
+
+
+
+
+
+   function obtenerOpcionesParametros() {
+  // Por ejemplo, si 'ensayos' es un objeto global que ya tenés cargado:
+  let html = `<option value="">Seleccione un ensayo o parámetro de medida</option>`;
+  // Iteramos sobre el objeto para crear las opciones dinámicamente
+  for (const ensayo in ensayos) {
+    for (const parametro in ensayos[ensayo]) {
+      html += `<option value="${ensayo}-${parametro}">${ensayo} - ${parametro}</option>`;
+    }
+  }
+  return html;
+}
+
+
+
+
+   function obtenerOpcionesParametros() {
+  // Por ejemplo, si 'ensayos' es un objeto global que ya tenés cargado:
+  let html = `<option value="">Seleccione un ensayo o parámetro de medida</option>`;
+  // Iteramos sobre el objeto para crear las opciones dinámicamente
+  for (const ensayo in ensayos) {
+    for (const parametro in ensayos[ensayo]) {
+      html += `<option value="${ensayo}-${parametro}">${ensayo} - ${parametro}</option>`;
+    }
+  }
+  return html;
+}
+
+
+    
+    
+function agregarFila(tableId, isResultado = false) {
+    const tableBody = document.getElementById(tableId).querySelector("tbody");
+    const newRow = tableBody.insertRow();
+    let cellCount;
+    let nombresCampos;
+    
+    if (!isResultado) {
+      // Para la tabla de ítems de ensayo
+      cellCount = 6;
+      nombresCampos = [
+        "DIEidlab[]",
+        "DIEidclient[]",
+        "DIEdesitensayo[]",
+        "DIEpramtromdio[]",
+        "DIEunidades[]",
+        "DIErotnidos[]"
+      ];
+      
+      for (let i = 0; i < cellCount; i++) {
+    const tableBody = document.getElementById(tableId).querySelector("tbody");
+    const newRow = tableBody.insertRow();
+    let cellCount;
+    let nombresCampos;
+    
+    if (!isResultado) {
+      // Para la tabla de ítems de ensayo
+      cellCount = 6;
+      nombresCampos = [
+        "DIEidlab[]",
+        "DIEidclient[]",
+        "DIEdesitensayo[]",
+        "DIEpramtromdio[]",
+        "DIEunidades[]",
+        "DIErotnidos[]"
+      ];
+      
+      for (let i = 0; i < cellCount; i++) {
+        const newCell = newRow.insertCell(i);
+        if (i === 0) {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}" oninput="buscarResultados(this)">`;
+        } else {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}">`;
+        }
+      }
+    } else {
+      // Para la tabla de resultados
+      cellCount = 9;
+      nombresCampos = [
+        "RDEidlab[]",
+        "RDEidclient[]",
+        "RDEdscrpitmensyo[]",
+        "RDEprmtromdido[]", // En esta columna va el select
+        "RDEunidades[]",
+        "RDErsultdsobtnds[]",
+        "RDEincrtdmbrexpnddauexp[]",
+        "RDEmtdoensyo[]",
+        "RDEacredit[]"
+      ];
+      
+      for (let i = 0; i < cellCount; i++) {
+        const newCell = newRow.insertCell(i);
+        
+        if (i === 0) {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}" oninput="llamarDatosResultadoDensidad(this)">`;
+        } else if (i === 3) {
+          // Solo la columna 3 tendrá el <select>
+          const opciones = obtenerOpcionesParametros();
+          newCell.innerHTML = `<select id="ensayo-a-realizar" name="${nombresCampos[i]}" style="width:450px;" onchange="actualizarParametros(this)">
+                                  ${opciones}
+                               </select>`;
+        } else {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}">`;
+        }
+      }
+        if (i === 0) {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}" oninput="buscarResultados(this)">`;
+        } else {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}">`;
+        }
+      }
+    } else {
+      // Para la tabla de resultados
+      cellCount = 9;
+      nombresCampos = [
+        "RDEidlab[]",
+        "RDEidclient[]",
+        "RDEdscrpitmensyo[]",
+        "RDEprmtromdido[]", // En esta columna va el select
+        "RDEunidades[]",
+        "RDErsultdsobtnds[]",
+        "RDEincrtdmbrexpnddauexp[]",
+        "RDEmtdoensyo[]",
+        "RDEacredit[]"
+      ];
+      
+      for (let i = 0; i < cellCount; i++) {
+        const newCell = newRow.insertCell(i);
+        
+        if (i === 0) {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}" oninput="llamarDatosResultadoDensidad(this)">`;
+        } else if (i === 3) {
+          // Solo la columna 3 tendrá el <select>
+          const opciones = obtenerOpcionesParametros();
+          newCell.innerHTML = `<select id="ensayo-a-realizar" name="${nombresCampos[i]}" style="width:450px;" onchange="actualizarParametros(this)">
+                                  ${opciones}
+                               </select>`;
+        } else {
+          newCell.innerHTML = `<input type="text" name="${nombresCampos[i]}">`;
+        }
+      }
+    }
+  }
+  
+  
+  
+  
+  
+  }
+  
+  
+  
+  
+  
+
+function eliminarFila(tableId) {
+    const table = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    if (table.rows.length > 1) {
+        table.deleteRow(-1);
+    }
+}
+
+
+function addTable() {
+    const container = document.getElementById('tables-container');
+    const newTableId = `tabla-dinamica-${container.childElementCount + 1}`;
+    const newTable = document.createElement('div');
+    newTable.classList.add('table-container');
+    newTable.innerHTML = `
+        <table class="informe" id="datos-item-ensayo">
+            <thead>
+                <tr>
+                    <th colspan="6">DATOS ÍTEM(S) DE ENSAYO</th>
+                </tr>
+                <tr>
+                    <th class="id-lab">ID Lab</th>
+                    <th class="id-cliente">ID Cliente</th>
+                    <th class="descripcion-item">Descripción del ítem de ensayo</th>
+                    <th class="parametro-medido">Parámetro medido</th>
+                    <th class="unidades">Unidades</th>
+                    <th class="resultados-obtenidos">Resultados obtenidos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" name="DIEidlab[]" oninput="buscarResultados(this)"></td>
+                    <td><input type="text" name="DIEidlab[]" oninput="buscarResultados(this)"></td>
+                    <td><input type="text" name="DIEidclient[]"></td>
+                    <td><input type="text" name="DIEdesitensayo[]"></td>
+                    <td><input type="text" name="DIEpramtromdio[]"></td>
+                    <td><input type="text" name="DIEunidades[]"></td>
+                    <td><input type="text" name="DIErotnidos[]"></td>
+                </tr>
+            </tbody>
+        </table>
+    
+        <table class="informe" id="${newTableId}-resultado">
+            <thead>
+                <tr>
+                    <th colspan="9">RESULTADO DEL ENSAYO</th>
+                </tr>
+                <tr>
+                    <th class="id-lab">ID Lab</th>
+                    <th class="id-cliente">ID Cliente</th>
+                    <th class="descripcion-item">Descripción del ítem de ensayo</th>
+                    <th class="parametro-medido">Parámetro medido</th>
+                    <th class="unidades">Unidades</th>
+                    <th class="resultados-obtenidos">Resultados obtenidos</th>
+                    <th class="incertidumbre">Incertidumbre expandida Uexp 95% (k = 2)</th>
+                    <th class="metodo-ensayo">Método de ensayo</th>
+                    <th class="acreditado">Acreditado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="text" name="RDEidlab[]"></td>
+                    <td><input type="text" name="RDEidlab[]"></td>
+                    <td><input type="text" name="RDEidclient[]"></td>
+                    <td>
+                        <select name="RDEprmtromdido[]" class="ensayo-select" style="width: 450px;" onchange="actualizarParametros(this)">
+                            <option value="">Seleccione un ensayo o parámetro de medida</option>
+                            <!-- Aquí pueden agregarse más opciones dinámicamente si es necesario -->
+                        </select>
+                    </td>
+                    <td><input type="text" name="RDEpramtromdio[]" class="parametro-medida"></td>
+                    <td><input type="text" name="RDEunidades[]"></td>
+                    <td><input type="number" class="resultados-obtenidos" name="RDErotnidos[]"></td>
+                    <td><input type="number" class="incertidumbre" name="RDEincrtdmbrexpnddauexp[]" onchange="validarAcreditacion(this)"></td>
+                    <td><input type="text" name="RDEmtdoensyo[]"></td>
+                    <td><input type="text" class="acreditado" name="RDEacredit[]" readonly></td>
+                </tr>
+            </tbody>
+        </table>
+    `;
+    container.appendChild(newTable);
+}
+
+
+function removeTable() {
+    const container = document.getElementById('tables-container');
+    if (container.lastChild) {
+        container.removeChild(container.lastChild);
+    }
+}
+
+//Esta es la parte de ENSAYO DE DUREZA HRC / HRB
+document.getElementById('tipo_ensayo').addEventListener('change', function() {
+    var equipoUtilizado = document.getElementById('EDDequipo_utilizado');
+    var metodoPreparacion = document.getElementById('EDDmetodo_preparacion');
+    var lugarEjecucion = document.getElementById('EDDlugar_ejecucion');
+
+    switch (this.value) {
+        case 'ENSAYO DE DUREZA HRC / HRB':
+        case 'ENSAYO DE DUREZA HRC / HRB':
+            equipoUtilizado.value = 'Durómetro GNEHM 160 RODI';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografía';
+            break;
+        case 'ENSAYO DE DUREZA HRBW':
+        case 'ENSAYO DE DUREZA HRBW':
+            equipoUtilizado.value = 'Durómetro GNEHM 160 RODI';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografía';
+            break;
+        case 'ENSAYO DE DUREZA HRC':
+        case 'ENSAYO DE DUREZA HRC':
+            equipoUtilizado.value = 'Durómetro GNEHM 160 RODI';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografía';
+            break;
+        case 'ENSAYO DE DUREZA VICKERS':
+            equipoUtilizado.value = 'Durómetro GNEHM 160 RODI - Microdurómetro TUKON C32 ( XXHV) gramos.';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        case 'ENSAYO DE DUREZA SHORE DE POLÍMEROS':
+        case 'ENSAYO DE DUREZA SHORE DE POLÍMEROS':
+            equipoUtilizado.value = 'Durómetro';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        default:
+            equipoUtilizado.value = '';
+            metodoPreparacion.value = '';
+            lugarEjecucion.value = '';
+            break;
+    }
+    
+});
+
+
+$(document).ready(function() {
+    $(document).on('input', 'input[id^="idLab"]', function() {
+        var inputElement = $(this);
+        var idlab = inputElement.val();
+        if (idlab !== "") {
+            console.log("Buscando datos para ID Lab: " + idlab);
+            $.ajax({
+                url: 'buscar_ensayo_hrc.php',
+                type: 'GET',
+                data: { id_lab: idlab },
+                success: function(data) {
+                    console.log("Datos recibidos: " + data);
+                    try {
+                        var datos = JSON.parse(data);
+                        if (datos) {
+                            var row = inputElement.closest('tr');
+                            row.find('input[id^="idCliente"]').val(datos.id_cliente || '');
+                            row.find('input[id^="descripcionItem"]').val(datos.descripcion_item_ensayo || '');
+                            row.find('input[id^="metodoEnsayo"]').val(datos.metodo_de_ensayo || '');
+                            row.find('input[id^="acreditado"]').val(datos.acreditado || '');
+                            // Asignar las observaciones al textarea correspondiente
+                           document.getElementById("EDDobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                            // Asignar las observaciones al textarea correspondiente
+                           document.getElementById("EDDobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                        } else {
+                            console.log("No se encontraron datos para el ID Lab proporcionado");
+                        }
+                    } catch (e) {
+                        console.error("Error al analizar JSON:", e);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("Error en la solicitud AJAX:", error);
+                }
+            });
+        }
+    });
+
+    $('#addRow').click(function() {
+        const tableBody = $("#result-body");
+        const rowCount = tableBody.find("tr").length;
+        const newRow = `
+            <tr>
+                <td><input type="text" name="REDEidlab[]" id="idLab${rowCount}"></td>
+                <td><input type="text" name="REDEidclient[]" id="idCliente${rowCount}"></td>
+                <td><input type="text" name="REDEdscrpitmensyo[]" id="descripcionItem${rowCount}"></td>
+                <td><input type="text" name="REDEprmtromdido[]" id="parametroMedido${rowCount}"></td>
+                <td><input type="text" name="REDEunidad[]" id="unidades${rowCount}"></td>
+                <td><input type="text" name="REDErsultdsobtnds[]" id="resultados${rowCount}"></td>
+                <td><input type="text" name="REDEinctdmbrexpnddauexp[]" id="incertidumbre${rowCount}"></td>
+                <td><input type="text" name="REDEmtdoesyo[]" id="metodoEnsayo${rowCount}"></td>
+                <td><input type="text" name="REDEacredit[]" id="acreditado${rowCount}"></td>
+                <td><input type="text" name="REDEidlab[]" id="idLab${rowCount}"></td>
+                <td><input type="text" name="REDEidclient[]" id="idCliente${rowCount}"></td>
+                <td><input type="text" name="REDEdscrpitmensyo[]" id="descripcionItem${rowCount}"></td>
+                <td><input type="text" name="REDEprmtromdido[]" id="parametroMedido${rowCount}"></td>
+                <td><input type="text" name="REDEunidad[]" id="unidades${rowCount}"></td>
+                <td><input type="text" name="REDErsultdsobtnds[]" id="resultados${rowCount}"></td>
+                <td><input type="text" name="REDEinctdmbrexpnddauexp[]" id="incertidumbre${rowCount}"></td>
+                <td><input type="text" name="REDEmtdoesyo[]" id="metodoEnsayo${rowCount}"></td>
+                <td><input type="text" name="REDEacredit[]" id="acreditado${rowCount}"></td>
+            </tr>
+        `;
+        tableBody.append(newRow);
+    });
+
+    $('#deleteRow').click(function() {
+        const tableBody = $("#result-body");
+        if (tableBody.find("tr").length > 1) {
+            tableBody.find("tr:last").remove();
+        }
+    });
+});
+
+$(document).ready(function() {
+    var debounceTimeout;
+
+    $(document).on('input', 'input[name^="data["][name$="[0]"]', function() {
+        clearTimeout(debounceTimeout);
+        var inputElement = $(this);
+
+        debounceTimeout = setTimeout(function() {
+            var idlab = inputElement.val();
+
+            if (idlab !== "") {
+                console.log("Buscando datos para ID lab: " + idlab);
+                $.ajax({
+                    url: 'buscar_resultados_vickers.php',
+                    type: 'POST',
+                    data: { id_lab: idlab },
+                    success: function(data) {
+                        console.log("Datos recibidos: " + data);
+                        try {
+                            var datos = JSON.parse(data);
+                            if (datos) {
+                                var row = inputElement.closest('tr');
+                                row.find('input[name$="[1]"]').val(datos.id_cliente || '');
+                                row.find('input[name$="[2]"]').val(datos.descripcion_item_ensayo || '');
+                                row.find('input[name$="[7]"]').val(datos.metodo_de_ensayo || '');
+                                row.find('input[name$="[8]"]').val(datos.acreditado || '');
+
+                                // Asegurarse de que se coloque la observación en el textarea correcto
+                                $('#observaciones_cliente').val(datos.observaciones_cliente || '');
+                            } else {
+                                console.log("No se encontraron datos para el ID lab proporcionado");
+                                // Alerta eliminada para evitar molestias al usuario
+                            }
+                        } catch (e) {
+                            console.error("Error parsing JSON:", e);
+                            // Alerta eliminada para evitar molestias al usuario
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error en la solicitud AJAX:", error);
+                        // Alerta eliminada para evitar molestias al usuario
+                    }
+                });
+            }
+        }, 500); // Ajuste el retardo de 500 ms según sea necesario
+    });
+
+    function addRowToResultTableFixed() {
+        var table = $("#resultTable tbody");
+        var rowCount = table.find("tr").length;
+        var newRow = '<tr>';
+        for (var i = 0; i < 9; i++) {
+            if (i === 0) {
+                newRow += '<td><input type="text" name="data[' + rowCount + '][' + i + ']" oninput="buscarResultados(this)"></td>';
+            } else {
+                newRow += '<td><input type="text" name="data[' + rowCount + '][' + i + ']"></td>';
+            }
+        }
+        newRow += '</tr>';
+        table.append(newRow);
+    }
+
+    function deleteLastRowFixed() {
+        var table = $("#resultTable tbody");
+        if (table.find("tr").length > 1) {
+            table.find("tr:last").remove();
+        }
+    }
+
+    ensureOneRowFixed();
+
+    function ensureOneRowFixed() {
+        var table = $("#resultTable tbody");
+        if (table.find("tr").length === 0) {
+            addRowToResultTableFixed();
+        }
+    }
+
+    $('#addRow').click(addRowToResultTableFixed);
+    $('#deleteRow').click(deleteLastRowFixed);
+});
+
+
+// Función para llenar campos del formulario de Análisis Químico
+document.getElementById('tipo_analisis').addEventListener('change', function() {
+    var equipoUtilizado = document.getElementById('equipo_utilizado_quimico');
+    var metodoPreparacion = document.getElementById('metodo_preparacion_quimico');
+    var lugarEjecucion = document.getElementById('lugar_ejecucion_quimico');
+    var analista = document.getElementById('analista_quimico');
+
+    switch (this.value) {
+        case 'ANÁLISIS QUÍMICO POR ESPECTROMETRIA DE EMISIÓN ÓPTICA':
+        case 'ANÁLISIS QUÍMICO POR ESPECTROMETRIA DE EMISIÓN ÓPTICA':
+            equipoUtilizado.value = 'Espectrómetro de chispa Q8 Magellan';
+            metodoPreparacion.value = 'Procedimiento interno: P-036 Procedimiento de preparación de ítems para análisis químico';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Espectrometría';
+            break;
+        case 'ANÁLISIS QUÍMICO POR FLUORESCENCIA DE RAYOS X':
+        case 'ANÁLISIS QUÍMICO POR FLUORESCENCIA DE RAYOS X':
+            equipoUtilizado.value = 'OXFORD X-MET 7500 - Fluorescencia de Rayos X';
+            metodoPreparacion.value = 'Procedimiento interno: P-036 Procedimiento de preparación de ítems para análisis químico';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Espectrometria';
+            break;
+        case 'ANÁLISIS QUÍMICO POR ESPECTROFOTOMETRÍA DE INFRARROJO FTIR PARA POLIMÉRICOS Y ORGÁNICOS':
+        case 'ANÁLISIS QUÍMICO POR ESPECTROFOTOMETRÍA DE INFRARROJO FTIR PARA POLIMÉRICOS Y ORGÁNICOS':
+            equipoUtilizado.value = 'SHIMADZU IRTracer-100. Fourier Transform Infrared Spectrophotometer';
+            metodoPreparacion.value = 'Procedimiento interno: P-036 Procedimiento de preparación de ítems para análisis químico';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Espectrometria';
+            break;
+        default:
+            equipoUtilizado.value = '';
+            metodoPreparacion.value = '';
+            lugarEjecucion.value = '';
+            analista.value = '';
+            break;
+    }
+
+})
+
+
+
+function agregarTabla() {
+    var container = document.getElementById("tablas-container");
+
+    var nuevaTabla = document.createElement('div');
+    nuevaTabla.classList.add('dynamic-table');
+    nuevaTabla.innerHTML = `
+        <table>
+            <tr>
+                <th>ID Lab</th>
+                <td colspan='2'><input type='text' name='EAQidlab[]' oninput='buscarDatos(this)'></td>
+                <td colspan='2'><input type='text' name='EAQidlab[]' oninput='buscarDatos(this)'></td>
+                <th>ID Cliente</th>
+                <td colspan='2'><input type='text' name='EAQidclient[]'></td>
+                <td colspan='2'><input type='text' name='EAQidclient[]'></td>
+                <th>Descripción del ítem de ensayo</th>
+                <td colspan='2'><input type='text' name='EAQdscrpconidensyo[]'></td>
+                <td colspan='2'><input type='text' name='EAQdscrpconidensyo[]'></td>
+            </tr>
+            <tr class='parameter'>
+                <td>Parámetro medido</td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+                <td><input type="text" name="EAQpramtro_mddo[]"></td>
+            </tr>
+            <tr>
+                <td>Resultados Obtenidos</td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+                <td><input type="text" name="EAQrsltds_obtnds[]"></td>
+            </tr>
+            <tr>
+                <td>Unidades</td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+                <td><input type="text" name="EAQunidades[]"></td>
+            </tr>
+            <tr>
+                <td>Incertidumbre expandida Uexp (k=2)</td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+                <td><input type="text" name="EAQincrtdmbrexpnauexspdd[]"></td>
+            </tr>
+            <tr>
+                <td>Método de ensayo</td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+                <td><input type="text" name="EAQmtdo_ensyo[]"></td>
+            </tr>
+            <tr>
+                <td>Acreditado</td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+                <td><input type="text" name="EAQacrdtdo[]"></td>
+            </tr>
+        </table>
+        <button class="delete-button" type="button" onclick="eliminarTabla(this)">Eliminar</button>
+    `;
+
+    container.appendChild(nuevaTabla);
+}
+
+function buscarDatos(input) {
+    var idLab = input.value;
+    var container = input.closest('.dynamic-table');
+
+    if (idLab.length > 0) {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "buscar_ensayo.php", true);
+        xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4 && xhr.status === 200) {
+                try {
+                    var datos = JSON.parse(xhr.responseText);
+                    if (datos) {
+                        container.querySelector('input[name="EAQidclient[]"]').value = datos.id_cliente || '';
+                        container.querySelector('input[name="EAQdscrpconidensyo[]"]').value = datos.descripcion_item_ensayo || '';
+                        container.querySelectorAll('input[name^="EAQmtdo_ensyo[]"]').forEach(function(input) {
+                        container.querySelector('input[name="EAQidclient[]"]').value = datos.id_cliente || '';
+                        container.querySelector('input[name="EAQdscrpconidensyo[]"]').value = datos.descripcion_item_ensayo || '';
+                        container.querySelectorAll('input[name^="EAQmtdo_ensyo[]"]').forEach(function(input) {
+                            input.value = datos.metodo_de_ensayo || '';
+                        });
+                        container.querySelectorAll('input[name^="EAQacrdtdo[]"]').forEach(function(input) {
+                        container.querySelectorAll('input[name^="EAQacrdtdo[]"]').forEach(function(input) {
+                            input.value = datos.acreditado || '';
+                            // Asignar las observaciones al textarea correspondiente
+                            document.getElementById("EAQobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                            // Asignar las observaciones al textarea correspondiente
+                            document.getElementById("EAQobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                        });
+                        
+                        
+                    } else {
+                        limpiarCampos(container);
+                    }
+                } catch (e) {
+                    console.error("Error parsing response:", e);
+                }
+            }
+        };
+        xhr.send("id_lab=" + idLab);
+    } else {
+        limpiarCampos(container);
+    }
+}
+
+function limpiarCampos(container) {
+    container.querySelector('input[name="id_cliente"]').value = '';
+    container.querySelector('input[name="descripcion_item_ensayo"]').value = '';
+    container.querySelectorAll('input[name^="metodo_de_ensayo"]').forEach(function(input) {
+        input.value = '';
+    });
+    container.querySelectorAll('input[name^="acreditado"]').forEach(function(input) {
+        input.value = '';
+    });
+}
+
+function eliminarTabla(button) {
+    var container = button.parentElement;
+    container.remove();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input[name="EAQidlab"]').forEach(function(input) {
+    document.querySelectorAll('input[name="EAQidlab"]').forEach(function(input) {
+        input.addEventListener('input', function() {
+            buscarDatos(this);
+        });
+    });
+});
+
+
+function limpiarCampos(fila) {
+    fila.cells[1].children[0].value = "";
+    fila.cells[2].children[0].value = "";
+    fila.cells[7].children[0].value = "";
+    fila.cells[8].children[0].value = "";
+}
+
+function agregarFilaEnsayo() {
+    var tabla = document.getElementById("tabla-ensayo");
+    var fila = tabla.insertRow(-1);
+    
+    var celda1 = fila.insertCell(0);
+    var celda2 = fila.insertCell(1);
+    var celda3 = fila.insertCell(2);
+    var celda4 = fila.insertCell(3);
+    var celda5 = fila.insertCell(4);
+    var celda6 = fila.insertCell(5);
+    var celda7 = fila.insertCell(6);
+    var celda8 = fila.insertCell(7);
+    var celda9 = fila.insertCell(8);
+    
+    celda1.innerHTML = '<input type="text" name="REAA247idlab" placeholder="ID Lab" oninput="llamarDatos(this)">';
+    celda2.innerHTML = '<input type="text" name="REAA247idclint" placeholder="ID Cliente">';
+    celda3.innerHTML = '<input type="text" nbame="REAA247dscrpcnensyo" placeholder="Descripción del ítem de ensayo">';
+    celda4.innerHTML = '<input type="text" name="REAA247prmtrmddo" placeholder="Parámetro medido">';
+    celda5.innerHTML = '<input type="text" name="REAA247unidads" placeholder="Unidades">';
+    celda6.innerHTML = '<input type="text" name="REAA247rsltdsotnds" placeholder="Resultados obtenidos">';
+    celda7.innerHTML = '<input type="text" name="REAA247incrtdmbre" placeholder="Incertidumbre expandida Uexp (k=2)">';
+    celda8.innerHTML = '<input type="text" name="REAA247mtdensyo" placeholder="Método de ensayo">';
+    celda9.innerHTML = '<input type="text" name="REAA247acrdtado"placeholder="Acreditado">';
+    celda1.innerHTML = '<input type="text" name="REAA247idlab" placeholder="ID Lab" oninput="llamarDatos(this)">';
+    celda2.innerHTML = '<input type="text" name="REAA247idclint" placeholder="ID Cliente">';
+    celda3.innerHTML = '<input type="text" nbame="REAA247dscrpcnensyo" placeholder="Descripción del ítem de ensayo">';
+    celda4.innerHTML = '<input type="text" name="REAA247prmtrmddo" placeholder="Parámetro medido">';
+    celda5.innerHTML = '<input type="text" name="REAA247unidads" placeholder="Unidades">';
+    celda6.innerHTML = '<input type="text" name="REAA247rsltdsotnds" placeholder="Resultados obtenidos">';
+    celda7.innerHTML = '<input type="text" name="REAA247incrtdmbre" placeholder="Incertidumbre expandida Uexp (k=2)">';
+    celda8.innerHTML = '<input type="text" name="REAA247mtdensyo" placeholder="Método de ensayo">';
+    celda9.innerHTML = '<input type="text" name="REAA247acrdtado"placeholder="Acreditado">';
+}
+
+function eliminarUltimaFila() {
+    var tabla = document.getElementById("tabla-ensayo");
+    var rowCount = tabla.rows.length;
+    if (rowCount > 3) { // Mantener la fila de encabezado y al menos una fila de datos
+        tabla.deleteRow(rowCount - 1);
+    }
+}
+
+function llamarDatosResultadoDensidad(input) {
+    console.log(input.value);
+    console.log(input.value);
+    var id_lab = input.value.trim();
+    var fila = input.closest('tr');  // Obtener la fila actual
+    
+    if (id_lab !== "") {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "buscar_resultados_densidad.php", true);
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var datos = JSON.parse(xhr.responseText);
+                
+                if (Object.keys(datos).length > 0) {
+                    fila.cells[1].children[0].value = datos.id_cliente || "";
+                    fila.cells[2].children[0].value = datos.descripcion_item_ensayo || "";
+                    fila.cells[7].children[0].value = datos.metodo_de_ensayo || "";
+                    fila.cells[8].children[0].value = datos.acreditado || "";
+                    // Asignar las observaciones al textarea correspondiente
+                    document.getElementById("observacionesLaboratorio").value = datos.observaciones_laboratorio || "";
+                    // Asignar las observaciones al textarea correspondiente
+                    document.getElementById("observacionesLaboratorio").value = datos.observaciones_laboratorio || "";
+                } else {
+                    limpiarCampos(fila);
+                }
+            }
+        };
+        xhr.send("id_lab=" + encodeURIComponent(id_lab));
+    } else {
+        limpiarCampos(fila);
+    }
+    console.log(input.value);
+    console.log(input.value);
+}
+
+
+
+
+
+function llamarDatosResultadoMicroestructural(input) {
+    var id_lab = input.value.trim();
+    var fila = input.closest('tr');  // Obtener la fila actual
+    
+    if (id_lab !== "") {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "buscar_microestructural_1.php", true);
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var datos = JSON.parse(xhr.responseText);
+                
+                if (Object.keys(datos).length > 0) {
+                    fila.cells[1].children[0].value = datos.id_cliente || "";
+                    fila.cells[2].children[0].value = datos.descripcion_item_ensayo || "";
+                    fila.cells[7].children[0].value = datos.metodo_de_ensayo || "";
+                    fila.cells[8].children[0].value = datos.acreditado || "";
+                    // Asignar las observaciones al textarea correspondiente
+                    document.getElementById("REMEMFobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                    // Asignar las observaciones al textarea correspondiente
+                    document.getElementById("REMEMFobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                } else {
+                    limpiarCampos(fila);
+                }
+            }
+        };
+        xhr.send("id_lab=" + encodeURIComponent(id_lab));
+    } else {
+        limpiarCampos(fila);
+    }
+}
+
+// la comento por que hice el drag and drop no se necesita previzualizar por el momento
+// function previewImages(event) {
+//     const previewContainer = document.getElementById('preview-container');
+//     const files = event.target.files;
+//     for (let i = 0; i < files.length; i++) {
+//         const file = files[i];
+//         const reader = new FileReader();
+//         reader.onload = function(e) {
+//             const imgContainer = document.createElement('div');
+//             imgContainer.classList.add('img-container');
+
+//             const img = document.createElement('img');
+//             img.src = e.target.result;
+//             img.alt = 'Preview Image';
+//             img.style.maxWidth = '500px'; 
+//             img.style.margin = '5px';
+
+//             const removeButton = document.createElement('button');
+//             removeButton.classList.add('remove-button');
+//             removeButton.innerText = 'X';
+//             removeButton.onclick = function() {
+//                 imgContainer.remove();
+//             };
+
+//             imgContainer.appendChild(img);
+//             imgContainer.appendChild(removeButton);
+//             previewContainer.appendChild(imgContainer);
+//         };
+//         reader.readAsDataURL(file);
+//     }
+// }
+
+
+// Función para llenar campos del formulario de Ensayo Metalográfico
+document.getElementById('tipo_ensayo_metalografico').addEventListener('change', function() {
+    var equipoUtilizado = document.getElementById('equipo_utilizado_metalografico');
+    var metodoPreparacion = document.getElementById('metodo_preparacion_metalografico');
+    var lugarEjecucion = document.getElementById('lugar_ejecucion_metalografico');
+    var analista = document.getElementById('analista_metalografico');
+
+    switch (this.value) {
+        case 'ENSAYO METALOGRÁFICO - EVALUACIÓN MICROESTRUCTURAL':
+        case 'ENSAYO METALOGRÁFICO - EVALUACIÓN MICROESTRUCTURAL':
+            equipoUtilizado.value = 'Microscopio Metalográfico AXIO Observer Z1.m';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        case 'ENSAYO METALOGRÁFICO - EVALUACIÓN DE MICROESTRUCTURA DE GRAFITO':
+        case 'ENSAYO METALOGRÁFICO - EVALUACIÓN DE MICROESTRUCTURA DE GRAFITO':
+            equipoUtilizado.value = 'Microscopio Metalográfico AXIO Observer Z1.m';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        case 'ENSAYO METALOGRÁFICO - TAMAÑO DE GRANO':
+        case 'ENSAYO METALOGRÁFICO - TAMAÑO DE GRANO':
+            equipoUtilizado.value = 'Microscopio Metalográfico AXIO Observer Z1.m';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        case 'ENSAYO METALOGRÁFICO - IDENTIFICACIÓN DE FASES Y MICROCONSTITUYENTES':
+        case 'ENSAYO METALOGRÁFICO - IDENTIFICACIÓN DE FASES Y MICROCONSTITUYENTES':
+            equipoUtilizado.value = 'Microscopio Metalográfico AXIO Observer Z1.m';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        case 'ENSAYO METALOGRÁFICO - ESPESOR DE CAPA DECARBURADA':
+        case 'ENSAYO METALOGRÁFICO - ESPESOR DE CAPA DECARBURADA':
+            equipoUtilizado.value = 'Microscopio Metalográfico AXIO Observer Z1.m';
+            metodoPreparacion.value = 'Procedimiento interno: P-031 Procedimiento del manejo de la desbastadora y pulidora metalográfica y preparación de ítems de ensayo';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        case 'ENSAYO MACROATAQUE':
+        case 'ENSAYO MACROATAQUE':
+            equipoUtilizado.value = 'Lijadoras';
+            metodoPreparacion.value = 'Preparación corte, desbaste y pulido';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Ensayos Metalografia';
+            break;
+        default:
+            equipoUtilizado.value = '';
+            metodoPreparacion.value = '';
+            lugarEjecucion.value = '';
+            analista.value = '';
+            break;
+    }
+});
+
+
+
+
+function agregarFilaMicroestructural() {
+    const table = document.getElementById('tabla-resultado-microestructural').getElementsByTagName('tbody')[0];
+    const newRow = table.insertRow();
+    newRow.innerHTML = `
+        <td><input type="text" name="REEMidlab[]" style="width: 100%;" oninput="llamarDatosResultadoMicroestructural(this)"></td>
+        <td><input type="text" name="REEMidclient[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMdscrpcinensyo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMprmtromdido[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMunidadades[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMrsultdsobtnds[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMincrtdmbrexpnauexspdd[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMmtdoensyo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMacredi[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMidlab[]" style="width: 100%;" oninput="llamarDatosResultadoMicroestructural(this)"></td>
+        <td><input type="text" name="REEMidclient[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMdscrpcinensyo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMprmtromdido[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMunidadades[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMrsultdsobtnds[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMincrtdmbrexpnauexspdd[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMmtdoensyo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REEMacredi[]" style="width: 100%;"></td>
+    `;
+}
+
+function eliminarFilaMicroestructural() {
+    const table = document.getElementById('tabla-resultado-microestructural').getElementsByTagName('tbody')[0];
+    if (table.rows.length > 1) {
+        table.deleteRow(-1);
+    } else {
+        alert('No se puede eliminar la última fila.');
+    }
+}
+
+// Función para llenar campos del formulario de Ensayo de Densidad
+document.getElementById('tipo_ensayo_densidad').addEventListener('change', function() {
+    var equipoUtilizado = document.getElementById('equipo_utilizado_densidad');
+    var metodoPreparacion = document.getElementById('metodo_preparacion_densidad');
+    var lugarEjecucion = document.getElementById('lugar_ejecucion_densidad');
+    var analista = document.getElementById('analista_densidad');
+
+    switch (this.value) {
+        case 'Ensayo De Densidad':
+            equipoUtilizado.value = 'Balanza Santorius Quintix - Certificado de calibración 23342 LM';
+            metodoPreparacion.value = 'Ítem suministrado y preparado por el cliente';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Polimeros';
+            break;
+            case 'Indice De Fluidez':
+            equipoUtilizado.value = 'Balanza Santorius Quintix - Certificado de calibración 23342 LM';
+            metodoPreparacion.value = 'Ítem suministrado y preparado por el cliente';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Polimeros';
+            break;
+            case 'Indice De Fluidez':
+            equipoUtilizado.value = 'Balanza Santorius Quintix - Certificado de calibración 23342 LM';
+            metodoPreparacion.value = 'Ítem suministrado y preparado por el cliente';
+            lugarEjecucion.value = 'Centro de Materiales y Ensayos - Laboratorio de Polimeros';
+            break;
+        default:
+            equipoUtilizado.value = '';
+            metodoPreparacion.value = '';
+            lugarEjecucion.value = '';
+            analista.value = '';
+            break;
+    }
+});
+
+function llamarDatosBuscarEnsayoDensidad(input) {
+    var id_lab = input.value.trim();
+    var fila = input.closest('tr');  // Obtener la fila actual
+    
+    if (id_lab !== "") {
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", "buscar_ensayo_densidad.php", true);
+        xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var datos = JSON.parse(xhr.responseText);
+                
+                if (Object.keys(datos).length > 0) {
+                    fila.cells[1].children[0].value = datos.id_cliente || "";
+                    fila.cells[2].children[0].value = datos.descripcion_item_ensayo || "";
+                    fila.cells[7].children[0].value = datos.metodo_de_ensayo || "";
+                    fila.cells[8].children[0].value = datos.acreditado || "";
+                    // Asignar las observaciones al textarea correspondiente
+                    document.getElementById("STEDobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                    // Asignar las observaciones al textarea correspondiente
+                    document.getElementById("STEDobservaciones_laboratorio").value = datos.observaciones_laboratorio || "";
+                } else {
+                    limpiarCampos(fila);
+                }
+            }
+        };
+        xhr.send("id_lab=" + encodeURIComponent(id_lab));
+    } else {
+        limpiarCampos(fila);
+    }
+}
+
+function agregarFilaDensidad() {
+    const table = document.getElementById('tabla-resultado-densidad').getElementsByTagName('tbody')[0];
+    const newRow = table.insertRow();
+    newRow.innerHTML = `
+        <td><input type="text" name="REDidlab[]" style="width: 100%;" oninput="llamarDatosBuscarEnsayoDensidad(this)"></td>
+        <td><input type="text" name="REDidclient[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDdescrip[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDpramtromddo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDunidades[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDrsltdsobtndos[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDincertid[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDmtdoensyo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDacredit[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDidlab[]" style="width: 100%;" oninput="llamarDatosBuscarEnsayoDensidad(this)"></td>
+        <td><input type="text" name="REDidclient[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDdescrip[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDpramtromddo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDunidades[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDrsltdsobtndos[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDincertid[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDmtdoensyo[]" style="width: 100%;"></td>
+        <td><input type="text" name="REDacredit[]" style="width: 100%;"></td>
+    `;
+}
+
+function fetchDataguardardatos (input){
+    
+}
+
+
+function eliminarFilaDensidad() {
+    const table = document.getElementById('tabla-resultado-densidad').getElementsByTagName('tbody')[0];
+    if (table.rows.length > 1) {
+        table.deleteRow(-1);
+    } else {
+        alert('No se puede eliminar la última fila.');
+    }
+}
+
+function cargarObservaciones() {
+    const observacionesDiv = document.getElementById('observaciones');
+    const observacionesGuardadas = localStorage.getItem('observaciones');
+    if (observacionesGuardadas) {
+        observacionesDiv.innerHTML = observacionesGuardadas;
+        const parrafos = observacionesDiv.querySelectorAll('p');
+        parrafos.forEach(p => p.contentEditable = true);
+    }
+}
+
+
+// Función para agregar una nueva observación
+        function agregarObservacion() {
+            const observacionesDiv = document.getElementById('observaciones');
+            const parrafos = observacionesDiv.querySelectorAll('p');
+            const ultimoNumero = parrafos.length > 0 ? parseInt(parrafos[parrafos.length - 1].innerText.split('.')[0]) : 0;
+            
+            const nuevoParrafo = document.createElement('p');
+            nuevoParrafo.textContent = (ultimoNumero + 1) + '. ';
+            observacionesDiv.appendChild(nuevoParrafo);
+            
+            // Posicionar el cursor en el nuevo párrafo
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.setStart(nuevoParrafo, 1);
+            range.collapse(true);
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+        
+        // Función para eliminar la última observación
+        function eliminarObservacion() {
+            const observacionesDiv = document.getElementById('observaciones');
+            const parrafos = observacionesDiv.querySelectorAll('p');
+            
+            if (parrafos.length > 0) {
+                observacionesDiv.removeChild(parrafos[parrafos.length - 1]);
+            }
+        }
+        
+        // Función para preparar las observaciones antes de enviar el formulario
+        function prepararObservaciones() {
+            const observacionesDiv = document.getElementById('observaciones');
+            const parrafos = observacionesDiv.querySelectorAll('p');
+            let textoObservaciones = '';
+            
+            // Si no hay párrafos, capturar todo el contenido
+            if (parrafos.length === 0) {
+                textoObservaciones = observacionesDiv.innerText.trim();
+            } else {
+                parrafos.forEach(p => {
+                    textoObservaciones += p.innerText.trim() + "\n";
+                });
+            }
+            
+            // Asigna el texto completo al input oculto
+            document.getElementById('observaciones_hidden').value = textoObservaciones;
+            
+            // Para debug: mostrar lo que se está guardando
+            console.log("Texto guardado:", textoObservaciones);
+            
+            return true;
+        }
+
+  function descargarExcel() {
+    window.location.href = '../excel/excel_descargar_F055.php';
+  }
+  function subirExcel() {
+    document.getElementById('archivoExcel').click();
+  }
+
+function enviarArchivo(input) {
+  if (input.files.length > 0) {
+    const archivo = input.files[0];
+    const formData = new FormData();
+    formData.append('archivo', archivo);
+
+    fetch('../excel/excel_subir_F055.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.length > 0) {
+        llenarTablaConDatos(data);
+      } else {
+        alert("El archivo está vacío.");
+      }
+    })
+    .catch(error => {
+      alert('Hubo un error al subir el archivo.');
+    });
+  }
+}
+
+function llenarTablaConDatos(datos) {
+    const maxColumnasPorTabla = 9;
+    const container = document.getElementById("tablas-container");
+    const tablasExistentes = document.querySelectorAll('.dynamic-table');
+
+    if (tablasExistentes.length === 0) {
+        alert('No se encontró ninguna tabla preexistente.');
+        return;
+    }
+
+    let tablaActual;
+    let tablaIndex = 0;
+
+    for (let i = 0; i < datos.length; i += maxColumnasPorTabla) {
+        const bloque = datos.slice(i, i + maxColumnasPorTabla);
+
+        // Utilizar la primera tabla ya existente para el primer bloque
+        if (tablaIndex === 0) {
+            tablaActual = tablasExistentes[0];
+        } else {
+            // Crear nueva tabla solo para los bloques siguientes
+            agregarTabla();
+            const nuevasTablas = container.querySelectorAll('.dynamic-table');
+            tablaActual = nuevasTablas[nuevasTablas.length - 1];
+        }
+
+        const filaParametro = encontrarFilaPorTexto('Parámetro medido', tablaActual);
+        const filaResultados = encontrarFilaPorTexto('Resultados Obtenidos', tablaActual);
+        const filaUnidades = encontrarFilaPorTexto('Unidades', tablaActual);
+        const filaIncertidumbre = encontrarFilaPorTexto('Incertidumbre expandida', tablaActual);
+
+        if (!filaParametro || !filaResultados || !filaUnidades || !filaIncertidumbre) {
+            alert('No se encontraron todas las filas necesarias en la tabla.');
+            return;
+        }
+
+        const inputsParametro = filaParametro.querySelectorAll('input[name="EAQpramtro_mddo[]"]');
+        const inputsResultados = filaResultados.querySelectorAll('input[name="EAQrsltds_obtnds[]"]');
+        const inputsUnidades = filaUnidades.querySelectorAll('input[name="EAQunidades[]"]');
+        const inputsIncertidumbre = filaIncertidumbre.querySelectorAll('input[name="EAQincrtdmbrexpnauexspdd[]"]');
+
+        bloque.forEach((fila, index) => {
+            if (inputsParametro[index]) inputsParametro[index].value = fila[0] || '';
+            if (inputsResultados[index]) inputsResultados[index].value = fila[1] || '';
+            if (inputsUnidades[index]) inputsUnidades[index].value = fila[2] || '';
+            if (inputsIncertidumbre[index]) inputsIncertidumbre[index].value = fila[3] || '';
+        });
+
+        tablaIndex++;
+    }
+}
+
+function encontrarFilaPorTexto(texto, tabla) {
+    const filas = tabla.querySelectorAll('tr');
+    for (let fila of filas) {
+        const primeraCelda = fila.querySelector('td');
+        if (primeraCelda && primeraCelda.textContent.includes(texto)) {
+            return fila;
+        }
+    }
+    return null;
+}
+
+class FormImageUploader {
+    constructor() {
+        this.maxFileSize = 5 * 1024 * 1024; // 5MB
+        this.allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+        this.init();
+    }
+
+    init() {
+        console.log('Inicializando Form Image Uploader...');
+        
+        const containers = document.querySelectorAll('.image-upload-container');
+        console.log('Contenedores encontrados:', containers.length);
+        
+        containers.forEach(container => {
+            this.setupContainer(container);
+        });
+    }
+
+    setupContainer(container) {
+        const ensayo = container.dataset.ensayo;
+        const slots = container.querySelectorAll('.image-slot');
+        const fileSelector = container.querySelector('#file-selector');
+        
+        console.log(`Configurando ${ensayo} con ${slots.length} slots`);
+
+        // Configurar cada slot
+        slots.forEach((slot) => {
+            const slotNumber = parseInt(slot.dataset.slot);
+            
+            // Click para seleccionar archivo
+            slot.addEventListener('click', () => {
+                console.log('Click en slot', slotNumber);
+                if (!slot.classList.contains('has-image')) {
+                    container.activeSlot = slot;
+                    container.activeSlotNumber = slotNumber;
+                    fileSelector.click();
+                }
+            });
+
+            // Eventos de drag and drop
+            slot.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                slot.classList.add('dragover');
+            });
+
+            slot.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                slot.classList.remove('dragover');
+            });
+
+            slot.addEventListener('drop', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                slot.classList.remove('dragover');
+                
+                console.log('Drop en slot', slotNumber);
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    this.processFile(files[0], slot, ensayo, slotNumber);
+                }
+            });
+        });
+
+        // Evento del selector de archivos
+        fileSelector.addEventListener('change', (e) => {
+            console.log('File selector change');
+            const files = e.target.files;
+            if (files.length > 0 && container.activeSlot) {
+                const slot = container.activeSlot;
+                const slotNumber = container.activeSlotNumber;
+                this.processFile(files[0], slot, ensayo, slotNumber);
+            }
+            
+            // Limpiar
+            fileSelector.value = '';
+            delete container.activeSlot;
+            delete container.activeSlotNumber;
+        });
+    }
+
+    processFile(file, slot, ensayo, slotNumber) {
+        console.log(`Procesando: ${file.name} para ${ensayo} slot ${slotNumber}`);
+        
+        // Validar archivo
+        if (!this.validateFile(file, slot)) {
+            return;
+        }
+
+        // Mostrar vista previa
+        this.showPreview(file, slot);
+        
+        // Asignar archivo al input real del formulario
+        this.assignFileToForm(file, ensayo, slotNumber);
+        
+        // Mostrar mensaje de éxito
+        this.showMessage(slot, 'Imagen lista para enviar', 'success');
+    }
+
+    validateFile(file, slot) {
+        if (!this.allowedTypes.includes(file.type)) {
+            this.showMessage(slot, 'Tipo no permitido', 'error');
+            return false;
+        }
+
+        if (file.size > this.maxFileSize) {
+            this.showMessage(slot, 'Muy grande (máx 5MB)', 'error');
+            return false;
+        }
+
+        return true;
+    }
+
+    showPreview(file, slot) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            slot.innerHTML = `
+                <img src="${e.target.result}" alt="Preview">
+                <button type="button" class="remove-image" onclick="formUploader.removeImage(this)">×</button>
+                <div class="image-name">${file.name}</div>
+            `;
+            slot.classList.add('has-image');
+            slot.classList.add('image-ready');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    assignFileToForm(file, ensayo, slotNumber) {
+        // Crear un nuevo input file y asignar el archivo
+        const targetInput = document.getElementById(`${ensayo}_file_${slotNumber}`);
+        
+        if (targetInput) {
+            // Crear un nuevo FileList con el archivo
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            targetInput.files = dt.files;
+            
+            console.log(`Archivo asignado a ${ensayo}_file_${slotNumber}`);
+        }
+    }
+
+    removeImage(button) {
+        const slot = button.closest('.image-slot');
+        const container = slot.closest('.image-upload-container');
+        const ensayo = container.dataset.ensayo;
+        const slotNumber = parseInt(slot.dataset.slot);
+        
+        console.log(`Removiendo imagen del slot ${slotNumber}`);
+        
+        // Limpiar el input del formulario
+        const targetInput = document.getElementById(`${ensayo}_file_${slotNumber}`);
+        if (targetInput) {
+            targetInput.value = '';
+        }
+        
+        // Restaurar slot
+        this.resetSlot(slot);
+    }
+
+    showMessage(slot, message, type) {
+        // Remover mensajes anteriores
+        const existing = slot.querySelector('.error-message, .success-message');
+        if (existing) existing.remove();
+
+        // Nuevo mensaje
+        const messageDiv = document.createElement('div');
+        messageDiv.className = type === 'error' ? 'error-message' : 'success-message';
+        messageDiv.textContent = message;
+        slot.appendChild(messageDiv);
+
+        // Remover después de 3 segundos
+        setTimeout(() => {
+            if (messageDiv.parentNode) {
+                messageDiv.remove();
+            }
+        }, 3000);
+    }
+
+    resetSlot(slot) {
+        slot.innerHTML = `
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">
+                Arrastrar imagen aquí<br>o hacer clic para seleccionar
+            </div>
+        `;
+        slot.classList.remove('has-image');
+        slot.classList.remove('image-ready');
+    }
+}
+
+// Inicializar
+document.addEventListener('DOMContentLoaded', () => {
+    console.log('DOM listo, iniciando form uploader...');
+    window.formUploader = new FormImageUploader();
+});
+
+// Interceptar envío del formulario para debug
+document.getElementById('form').addEventListener('submit', function(e) {
+    console.log('Enviando formulario...');
+    
+    // Verificar qué archivos se están enviando
+    const formData = new FormData(this);
+    for (let [key, value] of formData.entries()) {
+        if (key.includes('imagen') && value instanceof File) {
+            console.log(`${key}: ${value.name} (${value.size} bytes)`);
+        }
+    }
+})

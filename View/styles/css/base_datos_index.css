@@ -1,0 +1,392 @@
+  @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+  
+  .fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 10px;
+    align-items: center;
+    background-color: #f0f2f5;
+    padding: 5px 20px;
+    z-index: 1000;
+    height: 150px; /* Ajusta según el tamaño del header */
+}
+  .left, .center, .right {
+    flex: 1;
+  }
+  .left {
+    text-align: left;
+  }
+  .center {
+    text-align: center;
+    color:#000000;
+    font-family: 'Work Sans regular', sans-serif;
+    font-size: 16px;
+    padding-top: 30px;
+    line-height: 0.8;       /* Reduce el espacio entre líneas */
+  }
+  .titulo {
+    text-align: center;
+    color:#000000;
+    font-family: 'Work Sans Black', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .right {
+    text-align: right;
+    margin-right: 35px;
+    color:#000000;
+    font-family: 'Work Sans Regular', sans-serif;
+    font-size: 16px;
+    line-height: 0;       /* Reduce el espacio entre líneas */
+  }
+  img {
+    width: 100px;
+    height: auto;
+  }
+  .customer-data {
+    text-align: center;
+    padding-top: 170px;
+    margin-top: 170px;
+    margin: 20px 0;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    color: #000000;
+    font-family: 'Work Sans Black', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  .data-table th, .data-table td {
+    border: 1.5px solid #39A900;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .scroll-container {
+  width: 300px;
+  height: 200px;
+  overflow: auto;
+ }
+
+  .search-container {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre input y botón */
+  }
+
+.search-input {
+    padding: 6px 6px;
+    font-size: 14px;
+    flex: 1; /* El input se expande automáticamente */
+    border: 1px solid #ccc;
+    color: #000000;
+    border-radius: 8px;
+    font-family: 'Work Sans Black', sans-serif;
+    font-size: 14px;
+}
+
+  /* Inputs */
+td input[type="text"],
+td input[type="tel"],
+td input[type="email"],
+td input[type="date"],
+td select,
+.search-container input {
+  color: #000000;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #39A900;
+  font-family: 'Work Sans Black', sans-serif;
+  font-size: 14px;
+}
+  .Search{ 
+    padding: 6px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    background-color: #007832;
+    color: #ffffff;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+  }
+  .Search:hover {
+    background-color: #39A900; 
+  }
+
+  .container {
+     display: flex;
+    flex-direction: column; /* Cambiado para alinear verticalmente */
+    justify-content: flex-start;
+    align-items: flex-start; /* Alinea al lado izquierdo */
+    gap: 10px;
+    margin-left: 180px;
+    margin-top: 20px;
+  }
+
+  .button{
+    padding: 10px 28px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #39A900;
+    color: #ffffff;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+  }
+
+  .button:hover {
+    background-color: #007832;
+  }
+
+  .buttonDelete{
+    padding:10px 28px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #FF0000;
+    color: #ffffff;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+  }
+  
+  .buttonDelete:hover {
+    background-color: #DA1414;
+  }
+
+  .button-container {
+    display: flex;
+    justify-content: right;
+    gap: 10px;
+    bottom: 20px;
+    margin-top: -80px;
+  }
+
+  .btn-register, .back-btn {
+    padding: 0px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .btn-register {
+    background-color: #39A900;
+    text-decoration: none;
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+  }
+
+  .btn-register:hover {
+    background-color: #007832;
+  }
+
+  .back-btn {
+    padding: 0px 30px;
+    background-color: #00304D;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    line-height: 36px;
+    display: inline-block;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+  }
+
+  .back-btn:hover {
+    background-color: #001B36;
+  }
+
+  .btn-editar {
+    padding: 0px 30px;
+    background-color: #007832;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    line-height: 36px;
+    display: inline-block;
+    cursor: pointer;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+  }
+
+  .btn-editar:hover {
+    background-color: #39A900;
+  }
+
+  .container2 {
+    display: flex;
+    flex-direction: column; /* Cambiado para alinear verticalmente */
+    justify-content: flex-start;
+    align-items: flex-start; /* Alinea al lado izquierdo */
+    gap: 10px;
+    margin-left: 20px;
+    margin-top: -83px;
+  }
+
+.btn-descargar {
+  background-color: #39A900;
+  padding: 0px 12px;
+    color: #ffffff;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+    text-align: center;
+    line-height: 36px;
+    display: inline-block;
+    cursor: pointer;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+.btn-descargar:hover {
+  background-color: #007832;
+}
+
+.btn-subir {
+  background-color: #007832;
+  padding: 0px 28px;
+    color: #ffffff;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+    text-align: center;
+    line-height: 36px;
+    display: inline-block;
+    cursor: pointer;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+.btn-subir:hover {
+  background-color: #39A900;
+}
+
+#toast {
+    position: fixed;
+    top: 25%;
+    left: 38%;
+    background-color: #00304D;
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.4s ease;
+    font-family: 'Poppins', sans-serif;
+    min-width: 300px;
+    max-width: 500px;
+    font-size: 14px;
+    line-height: 1.4;
+    display: none;
+    border-left: 4px solid rgba(255,255,255,0.3);
+}
+
+#toast.show {
+    opacity: 1;
+    display: block;
+}
+        
+        #toast.error {
+            background-color: #dc3545;
+        }
+        
+        #toast.success {
+            background-color: #00304D;
+        }
+        
+        #toast.warning {
+            background-color: #ffc107;
+            color: #000;
+        }
+        
+        #toast::before {
+            content: "✓";
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 16px;
+        }    
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    text-align: center;
+    width: 300px;
+    border-radius: 8px;
+    font-family: 'work Work Sans Black', sans-serif;
+    font-size: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.form-group input {
+  width: 97%;
+  padding: 6px;
+  font-size: 14px;
+  border: 1px solid #39A900;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.close {
+    float: right;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.modal-content button {
+    background-color: #007832;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 80%;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+
+    /* Estas dos líneas centran el botón */
+    display: block;
+    margin: 0 auto;
+}
+
+.modal-content button:hover {
+    background-color: #39A900;
+}
+  

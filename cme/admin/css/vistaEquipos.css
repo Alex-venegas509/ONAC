@@ -1,0 +1,98 @@
+body {
+    font-family: Arial, sans-serif;
+ 
+    color: #333;
+}
+
+.if-parrafo  h3 {
+    display: flex;
+    width: 98%;
+    background-color: #39A900;
+    color: rgb(15, 2, 2); 
+    padding: 10px; 
+    
+}
+.if-p  h3 {
+    display: flex;
+    width: 99%;
+    background-color: #39A900;
+    color: rgb(15, 2, 2); 
+    padding: 10px; 
+    
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Contenedor de la información */
+.info-container {
+    margin-bottom: 40px;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+/* Contenido de la información */
+.info-content {
+    display: flex;
+    gap: 20px;
+}
+
+/* Tabla de información */
+.info-table {
+    flex: 2;
+}
+
+/* Estilo para imágenes */
+.info-image {
+    flex: 1;
+    text-align: center;
+}
+
+.info-image img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.vertical-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.vertical-table th, .vertical-table td {
+    border: 1px solid #f70606;
+    padding: 10px;
+    text-align: left;
+}
+
+.vertical-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.vertical-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.vertical-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Espaciado para títulos y párrafos */
+.if-parrafo, .if-p {
+    margin-bottom: 20px;
+}
+
+/* Línea divisoria */
+hr {
+    border: 9;
+    border-top: 9px solid #869462;
+    margin: 70px 0;
+}

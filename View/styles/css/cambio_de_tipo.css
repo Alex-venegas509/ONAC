@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background-color: #f8f9fa;
+    padding: 20px;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 26px;
+    font-family: 'Work Sans Black', sans-serif;
+    letter-spacing: 1px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+   display: inline-block;
+    padding: 10px 20px;
+    margin: 20px 0;
+    background-color: #39A900;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #007832;
+}
+
+.btn-Back {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 20px 0;
+    background-color: #00304D;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+.btn-Back:hover {
+    background-color: #001B36;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;  /* importante: permite separación */
+    border-spacing: 2px 8px;      /* margen vertical entre thead y tbody */
+}
+thead th {
+    background-color: #007832;
+    color: white;
+    font-size: 16px;
+    font-family: 'Calibri Regular', sans-serif;
+    padding: 12px;
+    border-radius: 8px 8px 0 0;
+}
+th {
+    background-color: #28a745;
+    color: white;
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+td {
+    padding: 16px 20px;
+    text-align: center;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 14px;
+    color: #333;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e8f5e8;
+    transition: background-color 0.2s ease;
+}
+
+ /* Contenedor de la tabla como bloque */
+.table-wrapper {
+    background-color: #f2f2f2;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: -25px auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Cabeceras similares a los títulos de ítems */
+table thead th {
+    background-color: #007832;
+    color: white;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 12px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+}
+
+/* Celdas del cuerpo */
+table td {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Alternancia de filas */
+table tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+/* Botón eliminar */
+.btn-eliminar {
+    padding: 6px 14px;
+    background-color: #FF0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+.btn-eliminar:hover {
+    background-color: #DA1414;
+}
+#toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #00304D;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease, top 0.5s ease;
+    
+    max-width: 300px;
+    width: auto;
+    word-wrap: break-word;
+}
+
+#toast.show {
+    top: 40px;
+    opacity: 1;
+    visibility: visible;
+}
+
+.selector-tipo {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #6c757d;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.selector-tipo:hover {
+    border-color: #5a6268;
+    background-color: #eefbe8;
+}
+
+.selector-tipo:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(72, 180, 97, 0.5);
+    background-color: #fff;
+}

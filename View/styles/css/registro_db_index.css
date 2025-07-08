@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');         
+         
+         body {
+            font-family: system-ui;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Work Sans Black', sans-serif;
+          font-size: 28px;
+        }
+
+        table {
+           border-collapse: separate;
+    border-spacing: 2px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 15px;
+    margin: 0px auto;
+    table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #ddd;
+            color: black;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        .search-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px auto;
+            padding: 10px 20px;
+            max-width: 100%;
+        }
+          
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+    padding: 5px;
+    width: 150px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+        form {
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .right {
+            display: flex;
+            justify-content: flex-end; /* Alinea los elementos hijos a la derecha */
+            margin-top: 10px;
+            gap: 10px;
+        }
+
+        button {
+            background-color: #28a745;
+            padding: 10px 20px;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            text-align: center;
+            display: inline-block;
+            min-width: 90px; /* Asegura que todos los botones tengan el mismo tamaño */
+            
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .button {
+           display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: #00304D;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: 'Calibri', sans-serif;
+  font-size: 16px;
+        }
+
+        .button:hover {
+            background-color: #001B36;
+        }
+
+        .btn-editar {
+            background-color: #39A900;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: 'Calibri Regular', sans-serif;
+            border: none;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            text-align: center;
+            display: inline-block;
+            min-width: 90px;
+        }
+
+        .btn-editar:hover {
+            background-color: #007832; 
+        }
+
+        .btn-eliminar {
+            background-color: #FF0000;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-family: 'Calibri Regular', sans-serif;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+            text-align: center;
+            display: inline-block;
+            min-width: 90px;
+        }
+
+        .btn-eliminar:hover {
+            background-color: #DA1414;
+        }
+
+        .action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center; /* o center, según lo que quieras */
+}
+
+        .table-wrapper {
+    background-color: #f2f2f2;
+    padding: 10px 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+    margin: 5px auto;
+    overflow: hidden;
+}
+
+/* Cabeceras similares a los títulos de ítems */
+table thead th {
+    background-color: #007832;
+    color: white;
+    padding: 10px 50px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+    min-width: 120px;
+}
+
+/* Celdas del cuerpo */
+table td {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-align: center;
+    vertical-align: middle;
+    max-width: 180px;
+    word-wrap: break-word;
+    font-family: 'Calibri Regular', sans-serif;
+    font-size: 16px;
+}
+
+/* Alternancia de filas */
+table tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+
+.toast {
+    position: fixed;
+    top: 20px;                 /* Ubicado en la parte superior */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #00304D;
+    color: #fff;
+    text-align: center;
+    border-radius: 10px;
+    padding: 16px;
+    z-index: 9999;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: opacity 0.5s, top 0.5s;
+    visibility: hidden;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+    top: 40px; /* aparece desde más abajo */
+}
+
+.download-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  background-color: #39A900;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-family: 'Calibri', sans-serif;
+  font-size: 16px;
+}
+
+.download-button:hover {
+  background-color: #007832;
+}
+
+.btn-icon {
+  height: 20px;
+  margin-right: 8px;
+}
+    

@@ -1,0 +1,51 @@
+
+.button-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column; 
+    gap: 20px; 
+}
+
+
+button.floating-button {
+    border: none;
+    padding: 10px 20px;
+    background-color: #020700; 
+    color: rgb(68, 247, 23);
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(47, 226, 3, 0.904);
+    text-align: center;
+    z-index: 1000;
+}
+
+
+button.float {
+    border: none;
+    padding: 10px 20px;
+    background-color: #d10808; 
+    color: white;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    z-index: 1000;
+}
+
+
+button a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    display: block;
+}
+
+
+button:hover {
+    background-color: #ffffff; 
+    color: #000000; 
+}
